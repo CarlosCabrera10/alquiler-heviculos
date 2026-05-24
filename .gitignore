@@ -1,0 +1,10 @@
+.claude/
+
+# Backend
+alquiler-vehiculos/vendor/
+alquiler-vehiculos/.env
+alquiler-vehiculos/storage/logs/*.log
+
+# Frontend
+alquiler-frontend/node_modules/
+alquiler-frontend/dist/

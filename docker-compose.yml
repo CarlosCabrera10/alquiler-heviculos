@@ -1,0 +1,32 @@
+services:
+
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: alquiler_vehiculos
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-P", "3306", "-u", "root", "-psecret"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  backend:
+    build: ./alquiler-vehiculos
+    ports:
+      - "8001:8001"
+    restart: on-failure
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  frontend:
+    build: ./alquiler-frontend
+    ports:
+      - "5173:5173"
+
+volumes:
+  mysql_data:
